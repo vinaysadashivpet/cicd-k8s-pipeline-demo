@@ -13,25 +13,23 @@ rebuilt clean-room in GitHub Actions since the original pipeline code is my empl
  Push to main
       │
       ▼
- ┌─────────────┐    ┌──────────┐    ┌─────────────┐    ┌──────────────┐
- │ pytest tests│───▶│  Docker  │───▶│ Trivy scan  │───▶│ Push to GHCR │
- └─────────────┘    │  build   │    │ (HIGH/CRIT) │    └──────┬───────┘
-                     └──────────┘    └─────────────┘           │
+       
+  pytest tests ───▶  Docker  ───▶   Trivy scan    ───▶   Push to GHCR 
+                      build          (HIGH/CRIT)
+                                                                 │
                                                                  ▼
-                                                    ┌─────────────────────┐
-                                                    │ helm upgrade         │
-                                                    │ → Rolling Update     │
-                                                    │   (zero downtime)    │
-                                                    └──────────┬──────────┘
+                                                    
+                                                           helm upgrade         
+                                                         → Rolling Update     
+                                                          (zero downtime)   
+ 
+                                                                 │
                                                                  ▼
-                                                    ┌─────────────────────┐
-                                                    │ Prometheus scrapes   │
-                                                    │ /metrics → Grafana   │
-                                                    └─────────────────────┘
+                                                    
+                                                       Prometheus scrapes   
+                                                       /metrics → Grafana   
+                                                    
 ```
-
-*(Replace this ASCII block with an exported PNG from draw.io/Excalidraw once you've
-drawn it properly — recruiters skim, diagrams stop the skim.)*
 
 ## What's in this repo
 
@@ -106,4 +104,4 @@ kubectl rollout status deployment/cicd-demo-cicd-demo
 
 Built alongside my M.Sc. thesis at Fraunhofer SIT (STRIDE threat modelling +
 formal verification of a smart-home energy system) and my DevOps work at
-TransnetBW and TCS. See my [profile README](https://github.com/YOUR-USERNAME) for more.
+TransnetBW and TCS. See my [profile README](https://github.com/vinaysadashivpet) for more.

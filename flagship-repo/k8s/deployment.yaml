@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: cicd-demo
-          image: ghcr.io/YOUR-USERNAME/cicd-k8s-pipeline-demo:latest
+          image: ghcr.io/vinaysadashivpet/cicd-k8s-pipeline-demo:latest
           ports:
             - containerPort: 5000
           readinessProbe:
