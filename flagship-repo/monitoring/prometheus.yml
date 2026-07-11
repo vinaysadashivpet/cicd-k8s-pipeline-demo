@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: "cicd-demo-app"
+    static_configs:
+      # If running the app via `docker run` on your host:
+      - targets: ["host.docker.internal:5000"]
+      # If running in Kubernetes, use `kubectl port-forward` on port 5000
+      # and keep the same target, or scrape the service directly if
+      # Prometheus is deployed inside the cluster.
