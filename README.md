@@ -9,27 +9,15 @@ rebuilt clean-room in GitHub Actions since the original pipeline code is my empl
 
 ## Architecture
 
-```
- Push to main
-      │
-      ▼
-       
-  pytest tests ───▶  Docker  ───▶   Trivy scan    ───▶   Push to GHCR 
-                      build          (HIGH/CRIT)
-                                                                 │
-                                                                 ▼
-                                                    
-                                                           helm upgrade         
-                                                         → Rolling Update     
-                                                          (zero downtime)   
- 
-                                                                 │
-                                                                 ▼
-                                                    
-                                                       Prometheus scrapes   
-                                                       /metrics → Grafana   
-                                                    
-```
+![Architecture diagram: git push triggers pytest, Docker build, Trivy scan, then push to GHCR, then Helm rolling update to Kubernetes, then Prometheus scrapes metrics into Grafana](docs/architecture.svg)
+
+## Monitoring
+
+![Grafana dashboard showing request rate by endpoint, with a visible traffic spike](docs/grafana-dashboard.png)
+
+Prometheus scrapes the app's `/metrics` endpoint every 5 seconds; this dashboard
+plots `rate(app_requests_total[1m])` split by endpoint. The spike shown is a burst
+of test traffic generated via a curl loop against the running deployment.
 
 ## What's in this repo
 
@@ -41,6 +29,7 @@ rebuilt clean-room in GitHub Actions since the original pipeline code is my empl
 | `k8s/` | Plain Kubernetes manifests (deployment, service) |
 | `helm/cicd-demo/` | Helm chart — templated version of the same deployment |
 | `monitoring/` | Prometheus config + docker-compose for local Grafana/Prometheus |
+| `docs/` | Architecture diagram and dashboard screenshot |
 
 ## Run it locally
 
@@ -73,8 +62,8 @@ kubectl apply -f k8s/
 # Option B: Helm (recommended — this is what the CI pipeline uses)
 helm install cicd-demo ./helm/cicd-demo
 
-# Watch the rolling update in action
-kubectl set image deployment/cicd-demo-cicd-demo cicd-demo=ghcr.io/YOUR-USERNAME/cicd-k8s-pipeline-demo:latest
+# Watch a rolling update in action
+kubectl rollout restart deployment/cicd-demo-cicd-demo
 kubectl rollout status deployment/cicd-demo-cicd-demo
 ```
 

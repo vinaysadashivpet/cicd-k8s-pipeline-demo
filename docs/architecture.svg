@@ -1,0 +1,81 @@
+<svg viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="420" fill="#ffffff"/>
+
+  <!-- Row 1: trigger -->
+  <rect x="30" y="30" width="150" height="60" rx="8" fill="#2d3748"/>
+  <text x="105" y="55" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">git push</text>
+  <text x="105" y="75" text-anchor="middle" fill="#cbd5e0" font-size="12">to main</text>
+
+  <line x1="180" y1="60" x2="230" y2="60" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- pytest -->
+  <rect x="230" y="30" width="150" height="60" rx="8" fill="#2b6cb0"/>
+  <text x="305" y="55" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">pytest</text>
+  <text x="305" y="75" text-anchor="middle" fill="#bee3f8" font-size="12">test job</text>
+
+  <line x1="380" y1="60" x2="430" y2="60" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- docker build -->
+  <rect x="430" y="30" width="150" height="60" rx="8" fill="#2b6cb0"/>
+  <text x="505" y="55" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Docker build</text>
+  <text x="505" y="75" text-anchor="middle" fill="#bee3f8" font-size="12">build-and-scan job</text>
+
+  <line x1="580" y1="60" x2="630" y2="60" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- trivy -->
+  <rect x="630" y="30" width="150" height="60" rx="8" fill="#c05621"/>
+  <text x="705" y="55" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Trivy scan</text>
+  <text x="705" y="75" text-anchor="middle" fill="#fbd38d" font-size="12">HIGH / CRITICAL</text>
+
+  <line x1="780" y1="60" x2="830" y2="60" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ghcr -->
+  <rect x="830" y="30" width="140" height="60" rx="8" fill="#2b6cb0"/>
+  <text x="900" y="55" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Push image</text>
+  <text x="900" y="75" text-anchor="middle" fill="#bee3f8" font-size="12">GHCR</text>
+
+  <!-- vertical arrow down to helm -->
+  <line x1="900" y1="90" x2="900" y2="150" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: deployment -->
+  <rect x="630" y="150" width="340" height="70" rx="8" fill="#276749"/>
+  <text x="800" y="178" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">helm upgrade → Kubernetes</text>
+  <text x="800" y="198" text-anchor="middle" fill="#c6f6d5" font-size="12">RollingUpdate (maxUnavailable: 0) — zero downtime</text>
+
+  <line x1="630" y1="185" x2="430" y2="185" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- pods -->
+  <rect x="230" y="150" width="200" height="70" rx="8" fill="#276749"/>
+  <text x="330" y="178" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Pods running</text>
+  <text x="330" y="198" text-anchor="middle" fill="#c6f6d5" font-size="12">/health, /metrics, /</text>
+
+  <line x1="330" y1="220" x2="330" y2="280" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 3: observability -->
+  <rect x="130" y="280" width="200" height="70" rx="8" fill="#553c9a"/>
+  <text x="230" y="308" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Prometheus</text>
+  <text x="230" y="328" text-anchor="middle" fill="#e9d8fd" font-size="12">scrapes /metrics every 5s</text>
+
+  <line x1="330" y1="315" x2="430" y2="315" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="430" y="280" width="200" height="70" rx="8" fill="#553c9a"/>
+  <text x="530" y="308" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Grafana</text>
+  <text x="530" y="328" text-anchor="middle" fill="#e9d8fd" font-size="12">request-rate dashboard</text>
+
+  <!-- legend -->
+  <text x="30" y="400" font-size="12" fill="#718096">CI (GitHub Actions)</text>
+  <rect x="150" y="390" width="14" height="14" fill="#2b6cb0"/>
+  <text x="170" y="401" font-size="12" fill="#718096">build/test</text>
+  <rect x="260" y="390" width="14" height="14" fill="#c05621"/>
+  <text x="280" y="401" font-size="12" fill="#718096">security</text>
+  <rect x="360" y="390" width="14" height="14" fill="#276749"/>
+  <text x="380" y="401" font-size="12" fill="#718096">deploy</text>
+  <rect x="450" y="390" width="14" height="14" fill="#553c9a"/>
+  <text x="470" y="401" font-size="12" fill="#718096">observability</text>
+</svg>
