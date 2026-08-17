@@ -91,6 +91,6 @@ kubectl rollout status deployment/cicd-demo-cicd-demo
 
 ## Background
 
-Built alongside my M.Sc. thesis at Fraunhofer SIT (STRIDE threat modelling +
+Built after my M.Sc. thesis at Fraunhofer SIT (STRIDE threat modelling +
 formal verification of a smart-home energy system) and my DevOps work at
 TransnetBW and TCS. See my [profile README](https://github.com/vinaysadashivpet) for more.
