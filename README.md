@@ -1,7 +1,7 @@
 # CI/CD → Kubernetes Deployment Demo
 
 A small but complete pipeline: every push builds the app, runs tests, scans the image
-for vulnerabilities, and packages it for a zero-downtime Kubernetes rollout — with
+for vulnerabilities, and packages it for a zero-downtime Kubernetes rollout, with
 metrics visible in Grafana.
 
 This mirrors the CI/CD rebuild I did at TransnetBW (GitLab CI/CD, Docker, Kubernetes),
@@ -27,7 +27,7 @@ of test traffic generated via a curl loop against the running deployment.
 | `Dockerfile` | Multi-stage, non-root container build |
 | `.github/workflows/ci-cd.yml` | Test → build → Trivy scan → push to GHCR |
 | `k8s/` | Plain Kubernetes manifests (deployment, service) |
-| `helm/cicd-demo/` | Helm chart — templated version of the same deployment |
+| `helm/cicd-demo/` | Helm chart:- templated version of the same deployment |
 | `monitoring/` | Prometheus config + docker-compose for local Grafana/Prometheus |
 | `docs/` | Architecture diagram and dashboard screenshot |
 
