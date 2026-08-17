@@ -74,9 +74,9 @@ kubectl rollout status deployment/cicd-demo-cicd-demo
   is the same shape as the GitLab pipeline I rebuilt at TransnetBW.
 - **Trivy before push, not after**: catching vulnerable base images before they
   reach a registry is cheaper than catching them in production.
-- **Helm over raw manifests**: raw manifests are included too, for comparison —
+- **Helm over raw manifests**: raw manifests are included too, for comparison,
   but Helm's templating is what scales to multiple environments (dev/staging/prod)
-  without copy-pasting YAML.
+  without copy pasting YAML.
 - **RollingUpdate with maxUnavailable: 0**: guarantees zero-downtime deploys, at
   the cost of briefly running N+1 replicas during rollout.
 
